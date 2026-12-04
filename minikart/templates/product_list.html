@@ -1,4 +1,5 @@
 {% load static %}
+{% load chunks %}
 
 <div class="small container">
   <!--we have create an another row to add title and give user dropdown list with four options so they can select what they want-->
@@ -11,234 +12,46 @@
       <option>Sort by Sale</option>
     </select>
   </div>
+  {% for product_chunks in products|chunks:4 %}
+
 
   <!--This is the same class which already have index.html consisting of 4 columns-->
   <div class="row">
     <!--this time we will make 4 columns-->
+    {% for product in product_chunks %}
 
     <!--it contains 4 different products with heading h4, image, price <p> and rating star-->
     <div class="col-4">
-      <img src="{% static 'Images/product-1.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
+      <a href="{% url 'product_details' product.id %}">
+        <img src="{{ product.image.url }}"/><!--product img-->
+      </a>
+      <h4>{{ product.title }}</h4>
       <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
+    
+      <p>${{ product.price }}</p>
       <!--product price-->
     </div>
+    {% endfor %}
 
-    <div class="col-4">
-      <img src="{% static 'Images/product-2.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4> 
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-3.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-half-o" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-4.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-half-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-  </div>
-
-  <!--above are the products of featured prodcuts row, as the page is for all products, so I have added latest products row too here  -->
-
-  <div class="row">
-    <!--this time we will make 4 columns-->
-
-    <!--it contains 4 different products with heading h4, image, price <p> and rating star-->
-    <div class="col-4">
-      <img src="{% static 'Images/product-5.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-6.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-7.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-half-o" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-8.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-half-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-4">
-      <img src="{% static 'Images/product-9.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-10.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-11.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-half-o" aria-hidden="true"></i>
-        <i class="fa fa-star-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-
-    <div class="col-4">
-      <img src="{% static 'Images/product-12.jpg' %}"/><!--product img-->
-      <h4>Red Printed T-shirt</h4>
-      <!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star" aria-hidden="true"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star" aria-hidden="true"></i>
-        <i class="fa fa-star-half-o" aria-hidden="true"></i>
-      </div>
-      <p>$50.00</p>
-      <!--product price-->
-    </div>
-  </div>
+  {% endfor %}
 
   
   <!--add page buttons in small container section-->
   <div class="page-btn">
-    <span>1</span
-    ><!--no of pages-->
-    <span>2</span>
-    <span>3</span>
-    <span>4</span>
-    <span>→</span
-    ><!--and arrow in the end-->
+    
+    <!--a arrow to the first page-->
+    {% if products.has_previous %}
+    <a href="?page={{products.previous_page_number}}"><span>←</span></a>
+    {% endif %}
+
+    <!-- page numbers -->
+    {% for i in products.paginator.page_range %}
+    <a href="?page={{i}}"><span>{{i}}</span></a>
+    {% endfor %}
+
+    <!--and arrow in the end-->
+    {% if products.has_next %}
+    <a href="?page={{products.next_page_number}}"><span>→</span></a>
+    {% endif %}
   </div>
 </div>

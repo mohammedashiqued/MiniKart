@@ -5,8 +5,9 @@ from django.conf.urls.static import static
 from . import views
 urlpatterns = [
     path('account', views.user_accounts,name='account'),
+    path('logout', views.sign_out,name='logout'),
 
-       
+
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

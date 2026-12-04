@@ -1,18 +1,24 @@
-{% extends 'blank_layout.html' %}
-
-{% load static %}
-
-{% block banner %}
+{% extends 'menu_footer.html' %} {% load static %} {% block banner %}
 
 <div class="account-page">
   <div class="container">
     <div class="row">
       <div class="col-2">
         <!--1 column for image and other for form-->
-        <img src="{% static 'images/image1.png' %}"/>
+        <img src="{% static 'images/image1.png' %}" />
       </div>
 
       <div class="col-2">
+        {% if messages %}
+        <ul class="alert">
+
+          {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+
+        </ul>
+        {% endif %}
+
         <div class="form-container">
           <!--column for form-->
           <div class="form-btn">
@@ -21,23 +27,77 @@
             ><!--use js-->
             <span onclick="register()">Register</span>
             <hr id="Indicator" style="transform: translateX(0px)" />
-            <!--red orange bar-->
           </div>
 
-          <form id="LoginForm" style="transform: translateX(300px)">
-            <!--login form-->
-            <input type="text" placeholder="Username" />
-            <input type="password" placeholder="Password" />
-            <button type="Submit" class="btn">Login</button>
-            <a href="">Forgot Password?</a>
+          <!--login form-->
+          <form
+            id="LoginForm"
+            method="post"
+            enctype="multipart/form-data"
+            style="transform: translateX(300px)"
+          >
+            {% csrf_token %}
+
+            <input
+              type="text"
+              name="username"
+              required
+              placeholder="Username"
+            />
+            <input
+              type="password"
+              name="password"
+              required
+              placeholder="Password"
+            />
+            <button type="Submit" name="login" class="btn">Login</button>
+            <a href="">Forgot Password?</a><br /><a href=""
+              >Don't have an account?</a
+            >
           </form>
 
-          <form id="RegForm" style="transform: translateX(300px)">
-            <!--registraition form-->
-            <input type="text" placeholder="Username" />
-            <input type="email" placeholder="Email" />
-            <input type="password" placeholder="Password" />
-            <button type="Submit" class="btn">Register</button>
+          <!--registraition form-->
+          <form
+            id="RegForm"
+            method="post"
+            enctype="multipart/form-data"
+            style="transform: translateX(300px)"
+          >
+            {% csrf_token %}
+
+            <input
+              type="text"
+              name="username"
+              maxlength="25"
+              minlength="5"
+              required
+              placeholder="Username"
+            />
+            <input type="email" name="email" required placeholder="Email" />
+            <input
+              type="password"
+              name="password"
+              minlength="8"
+              required
+              placeholder="Password"
+            />
+            <!--<textarea  cols="31" placeholder="write your address here"></textarea>  -->
+            <input
+              type="text"
+              name="address"
+              maxlength="50"
+              minlength="5"
+              required
+              placeholder="Address"
+            />
+            <input
+              type="tel"
+              name="phone"
+              max="10"
+              required
+              placeholder="Phone No"
+            />
+            <button type="Submit" name="register" class="btn">Register</button>
           </form>
         </div>
       </div>
@@ -45,31 +105,22 @@
   </div>
 </div>
 
-{% endblock banner %}
-
-{% block content %}
-{% block toogle_js %}
+{% endblock banner %} {% block content %} {% block toogle_js %}
 <script>
-        var LoginForm = document.getElementById("LoginForm");
-        var RegForm = document.getElementById("RegForm");
-        var Indicator = document.getElementById("Indicator");
+  var LoginForm = document.getElementById("LoginForm");
+  var RegForm = document.getElementById("RegForm");
+  var Indicator = document.getElementById("Indicator");
 
-            function register(){
+  function register() {
+    RegForm.style.transform = "translateX(0px)"; //in Css, by default we set translatex(100) so by default, we are at register, thats why when person clicks on register, everything stayed there stayed there
+    LoginForm.style.transform = "translateX(0px)";
+    Indicator.style.transform = "translateX(100px)"; //As mentioned above, in css translatex(100) is set, so for indicator to be by default on register, we set it to 100px;
+  }
 
-                RegForm.style.transform = "translateX(0px)";//in Css, by default we set translatex(100) so by default, we are at register, thats why when person clicks on register, everything stayed there stayed there
-                LoginForm.style.transform = "translateX(0px)";
-                Indicator.style.transform = "translateX(100px)";//As mentioned above, in css translatex(100) is set, so for indicator to be by default on register, we set it to 100px;
-            }
-
-            function login(){
-
-                RegForm.style.transform = "translateX(300px)";//when person clicks on login, login form shift to 300px forward and register form goes 300px outside, but we cannot see it as we use overflow=hidden in css, if want to see, then remove overflow property.
-                LoginForm.style.transform = "translateX(300px)";
-                Indicator.style.transform = "translateX(0px)";//as by default on 100px or on register, so when clicks on login, it comes back to 0 px
-            }
-
-
-
-    </script>
-{% endblock toogle_js %}
-{% endblock content %}
+  function login() {
+    RegForm.style.transform = "translateX(300px)"; //when person clicks on login, login form shift to 300px forward and register form goes 300px outside, but we cannot see it as we use overflow=hidden in css, if want to see, then remove overflow property.
+    LoginForm.style.transform = "translateX(300px)";
+    Indicator.style.transform = "translateX(0px)"; //as by default on 100px or on register, so when clicks on login, it comes back to 0 px
+  }
+</script>
+{% endblock toogle_js %} {% endblock content %}

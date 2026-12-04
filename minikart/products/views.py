@@ -1,11 +1,30 @@
 from django.shortcuts import render
+from . models import Product
+from django.core.paginator import Paginator
 
 # Create your views here.
 def index(request):
-    return render(request, 'index.html')
+    featured_product=Product.objects.order_by('priority')[:4]
+    latest_product=Product.objects.order_by('-id')[:8]
+    context={
+        'featured_product':featured_product,
+        'latest_product':latest_product
+    }
+    return render(request, 'index.html', context)
 
 def list_product(request):
-    return render(request,'products.html')
+    page=1
+    if request.GET.get('page'):
+        page=request.GET.get('page')
+    product_list=Product.objects.order_by('priority') #priority based sorting use [ order_by('priority') ] . 
+    product_paginator=Paginator(product_list,4)
+    product_list=product_paginator.get_page(page)
+    context={'products':product_list}
+    
+    return render(request,'products.html',context)
 
-def product_details(request):
-    return render(request,'product_details.html')
+def product_details(request,pk):
+    product=Product.objects.get(id=pk)
+    context={'product':product}
+    
+    return render(request,'product_details.html',context)
