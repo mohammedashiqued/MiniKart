@@ -21,13 +21,14 @@ def user_accounts(request):
             address=request.POST.get('address')  
             
             #user account creation
-            user_accounts=User.objects.create_user(
+            user_accounts=User.objects.create_user(  
                 username=username,
                 password=password,
                 email=email
             )
             #customer profile creation
             customer_accounts=Customer.objects.create(
+                name=username,
                 user=user_accounts,
                 phone=phone,
                 address=address

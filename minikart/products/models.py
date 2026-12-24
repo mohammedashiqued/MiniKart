@@ -14,6 +14,7 @@ class Product(models.Model):
     delete_status = models.IntegerField(choices=DELETE_CHOICES,default=LIVE)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    has_sizes = models.BooleanField(default=True)
     
     
     def __str__(self) -> str:

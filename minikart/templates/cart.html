@@ -2,6 +2,20 @@
 
 {% block content %}
 <!--Products details-->
+
+<!--checkout buttons error messages-->
+        {% if messages %}
+        <ul class="alert">
+
+          {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+
+        {% else %}
+
 {% include 'cart_design.html' %}
+
+        {% endif %}
 
 {% endblock content %}

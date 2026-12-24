@@ -1,0 +1,21 @@
+{% extends 'menu_footer.html' %}
+
+{% block content %}
+<!--Products details-->
+
+<!--checkout buttons error messages-->
+        {% if messages %}
+        <ul class="alert">
+
+          {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+
+        {% else %}
+
+{% include 'orders_design.html' %}
+
+        {% endif %}
+
+{% endblock content %}

@@ -593,3 +593,55 @@ form a {
     display: none; /*hide product name in smaller screen*/
   }
 }
+
+
+:root { 
+  --accent: #ff523b; 
+}
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button.size-btn {
+  appearance: none;
+  min-width: 52px;
+  height: 44px;
+  padding: 0 14px;
+  background: #fff;
+  color: #212121;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+button.size-btn:hover { 
+  border-color: var(--accent); 
+}
+
+button.size-btn.selected {
+  background: #ff523b !important;
+  border-color: #ff523b !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+button.size-btn:focus { 
+  outline: none; 
+}
+button.size-btn:focus-visible { 
+  outline: 2px solid #ff523b; 
+  outline-offset: 2px; 
+}
+
+.empty-cart {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #af9292;
+  margin-top: 50px;
+}

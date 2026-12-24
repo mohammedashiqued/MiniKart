@@ -7,6 +7,7 @@ urlpatterns = [
     path('home_page',views.index,name='index'),
     path('product_list', views.list_product,name='list_product'),
     path('product_des/<pk>', views.product_details,name='product_details'),
+    
        
 ]
 

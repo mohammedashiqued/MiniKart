@@ -1,0 +1,29 @@
+{% load get_status %}
+
+<!--------------Cart Item Detail----------->
+<div class="small container cart-page">
+  {% if orders %}
+  <table>
+    <tbody>  
+      <tr>
+        <th>Order ID</th>
+        <th>Date</th>
+        <th>Total Price</th>
+        <th>Status</th>
+      </tr>
+
+  {% for order in orders %}
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.created_at | date:"d M Y, H:i" }}</td>
+        <td>${{ order.total_amount | floatformat:2 }}</td>
+        <td>{% getstatus order.order_status %}</td>
+      </tr>
+  {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="empty-cart">No orders found.</p>
+  {% endif %}
+
+

@@ -1,6 +1,8 @@
 from django.shortcuts import render
 from . models import Product
 from django.core.paginator import Paginator
+from orders.models import OrderedItem
+from django.shortcuts import render, get_object_or_404
 
 # Create your views here.
 def index(request):
@@ -24,7 +26,6 @@ def list_product(request):
     return render(request,'products.html',context)
 
 def product_details(request,pk):
-    product=Product.objects.get(id=pk)
-    context={'product':product}
-    
+    product=get_object_or_404(Product, id=pk)
+    context={'product':product, 'sizes': OrderedItem.SIZE_CHOICE}
     return render(request,'product_details.html',context)
