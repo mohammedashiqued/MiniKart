@@ -2,7 +2,7 @@
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from django.views import views
+from products import views
 urlpatterns = [
     path('', views.index, name='home'),
     path('home_page', views.index, name='index'),
