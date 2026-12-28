@@ -1,75 +1,28 @@
 {% load static %}
 
 <!--Featured Products-->
-<!--using same class small container to maintain same styling-->
-
-<div class="small container">
+<div class="small-container product-section">
   <h2 class="title">Featured Products</h2>
-  <div class="row">
-    
+  <div class="product-grid">
     {% for product in featured_product %}
-
-    <div class="col-4">
-      <a href="{% url 'product_details' product.id %}">
-        <img src="{{ product.image.url }}" /><!--product img-->
-      </a>
-      <h4>{{ product.title }}</h4></a
-      ><!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star"></i>
-        <i class="fa fa-star"></i>
-        <i class="fa fa-star"></i>
-        <i class="fa fa-star-o"></i>
-      </div>
-      <p>${{ product.price }}</p>
-      <!--product price-->
-    </div>
-
+      {% include 'product_card.html' %}
     {% endfor %}
-
   </div>
-
-  <!--adding latest products in class small container after featured products row-->
 
   <h2 class="title">Latest Products</h2>
-  <div class="row">
-    <!--this time we will make 4 columns-->
-
+  <div class="product-grid">
     {% for product in latest_product %}
-
-    <div class="col-4">
-      <a href="{% url 'product_details' product.id %}">
-        <img src="{{ product.image.url }}" /><!--product img-->
-      </a>
-      <h4>{{ product.title }}</h4></a
-      ><!--product title-->
-      <div class="rating">
-        <!--add stars for rating of product from font awesome 4-->
-        <i class="fa fa-star"></i
-        ><!--add 4 black start and one transparent star to show 4 out of 5 rating-->
-        <i class="fa fa-star"></i>
-        <i class="fa fa-star"></i>
-        <i class="fa fa-star"></i>
-        <i class="fa fa-star-o"></i>
-      </div>
-      <p>${{ product.price }}</p>
-      <!--product price-->
-    </div>
-
+      {% include 'product_card.html' %}
     {% endfor %}
-
   </div>
+</div>
 
-  
 <!--offer-->
 <div class="offer">
   <div class="container">
     <div class="row">
       <div class="col-2">
-        <img src="{% static 'images/exclusive.png' %}" class="offer-img" />
+        <img src="{% static 'images/exclusive.png' %}" class="offer-img" alt="Smart Band 4" />
       </div>
 
       <div class="col-2">
@@ -80,8 +33,7 @@
           color full-touch display with adjustable brightness, so everything is
           clear as can be
         </small>
-        <a href="{% url 'list_product'  %}" class="btn">Buy Now &#8594;</a
-        ><!--where &#8594 is the code of arrow icon in explore now button-->
+        <a href="{% url 'list_product' %}" class="btn">Buy Now &#8594;</a>
       </div>
     </div>
   </div>

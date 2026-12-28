@@ -1,0 +1,43 @@
+<div class="col-4 product-card">
+  <div class="product-card-img-wrap">
+    <a href="{% url 'product_details' product.id %}" class="product-card-img-link">
+      <img src="{{ product.image.url }}" alt="{{ product.title }}" loading="lazy" />
+    </a>
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'toggle_wishlist' product.id %}" class="card-wishlist-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+      <button type="submit" class="card-wishlist-btn {% if product.id in wishlist_ids %}active{% endif %}" aria-label="Toggle wishlist for {{ product.title }}">
+        <i class="fa {% if product.id in wishlist_ids %}fa-heart{% else %}fa-heart-o{% endif %}" aria-hidden="true"></i>
+      </button>
+    </form>
+    {% else %}
+    <a href="{% url 'account' %}" class="card-wishlist-btn" aria-label="Login to wishlist {{ product.title }}">
+      <i class="fa fa-heart-o" aria-hidden="true"></i>
+    </a>
+    {% endif %}
+  </div>
+
+  <div class="product-card-body">
+    <a href="{% url 'product_details' product.id %}" class="product-title-link">
+      <h4 class="product-title">{{ product.title }}</h4>
+    </a>
+
+    <div class="product-rating-row">
+      <span class="rating-pill">4.2 <i class="fa fa-star" aria-hidden="true"></i></span>
+      <span class="rating-stars" aria-label="4 out of 5 stars">
+        <i class="fa fa-star" aria-hidden="true"></i>
+        <i class="fa fa-star" aria-hidden="true"></i>
+        <i class="fa fa-star" aria-hidden="true"></i>
+        <i class="fa fa-star" aria-hidden="true"></i>
+        <i class="fa fa-star-o" aria-hidden="true"></i>
+      </span>
+    </div>
+
+    <p class="product-price">${{ product.price|floatformat:2 }}</p>
+
+    {% if product.has_sizes %}
+    <p class="product-sizes-hint"><span>Size</span> S, M, L, XL</p>
+    {% endif %}
+  </div>
+</div>

@@ -1,8 +1,6 @@
 {% load static %}
-{% load chunks %}
 
-<div class="small container">
-  <!--we have create an another row to add title and give user dropdown list with four options so they can select what they want-->
+<div class="small-container product-section">
   <div class="row row-2">
     <h2>All Products</h2>
     <select>
@@ -12,46 +10,24 @@
       <option>Sort by Sale</option>
     </select>
   </div>
-  {% for product_chunks in products|chunks:4 %}
 
-
-  <!--This is the same class which already have index.html consisting of 4 columns-->
-  <div class="row">
-    <!--this time we will make 4 columns-->
-    {% for product in product_chunks %}
-
-    <!--it contains 4 different products with heading h4, image, price <p> and rating star-->
-    <div class="col-4">
-      <a href="{% url 'product_details' product.id %}">
-        <img src="{{ product.image.url }}"/><!--product img-->
-      </a>
-      <h4>{{ product.title }}</h4>
-      <!--product title-->
-    
-      <p>${{ product.price }}</p>
-      <!--product price-->
-    </div>
+  <div class="product-grid">
+    {% for product in products %}
+      {% include 'product_card.html' %}
     {% endfor %}
+  </div>
 
-  {% endfor %}
-
-  
-  <!--add page buttons in small container section-->
   <div class="page-btn">
-    
-    <!--a arrow to the first page-->
     {% if products.has_previous %}
-    <a href="?page={{products.previous_page_number}}"><span>←</span></a>
+    <a href="?page={{ products.previous_page_number }}"><span>&larr;</span></a>
     {% endif %}
 
-    <!-- page numbers -->
     {% for i in products.paginator.page_range %}
-    <a href="?page={{i}}"><span>{{i}}</span></a>
+    <a href="?page={{ i }}"><span class="{% if products.number == i %}active-page{% endif %}">{{ i }}</span></a>
     {% endfor %}
 
-    <!--and arrow in the end-->
     {% if products.has_next %}
-    <a href="?page={{products.next_page_number}}"><span>→</span></a>
+    <a href="?page={{ products.next_page_number }}"><span>&rarr;</span></a>
     {% endif %}
   </div>
 </div>

@@ -1,0 +1,63 @@
+{% extends 'menu_footer.html' %}
+
+{% block content %}
+<div class="small container cart-page">
+  {% if messages %}
+  <ul class="alert">
+    {% for message in messages %}
+    <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <h2 class="title">My Wishlist</h2>
+
+  {% if wishlist_items %}
+  <table>
+    <tbody>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+      {% for item in wishlist_items %}
+      <tr>
+        <td>
+          <div class="cart-info">
+            {% if item.product.image %}
+              <a href="{% url 'product_details' item.product.id %}">
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" />
+              </a>
+            {% endif %}
+            <div>
+              <h5>
+                <a href="{% url 'product_details' item.product.id %}" class="wishlist-product-title">
+                  {{ item.product.title }}
+                </a>
+              </h5>
+              <small>Added {{ item.created_at|date:"d M Y" }}</small>
+            </div>
+          </div>
+        </td>
+        <td>${{ item.product.price|floatformat:2 }}</td>
+        <td>
+          <div class="wishlist-row-actions">
+            <a href="{% url 'product_details' item.product.id %}" class="wishlist-action-link">View Product</a>
+            <form method="post" action="{% url 'remove_wishlist' item.pk %}" class="inline-form">
+              {% csrf_token %}
+              <button type="submit" class="wishlist-remove-btn">Remove</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-wishlist-box">
+    <p class="empty-cart">Your Wishlist is Empty.</p>
+    <a href="{% url 'list_product' %}" class="btn">Explore Products</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock content %}

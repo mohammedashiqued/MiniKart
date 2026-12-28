@@ -6,7 +6,8 @@
             related to an image-->
 
     <div class="col-2">
-      <img src="{{ product.image.url }}" width="100%" id="product-img"/>
+      <img src="{{ product.image.url }}" width="100%" id="product-img" alt="{{ product.title }}"/>
+    </div>
 <!--id in bigger image so we can replace with its variants, so when we click on its different angle, it will show in large picture using JS-->
 
 
@@ -25,36 +26,48 @@
   {% if product.has_sizes %}
     <input type="hidden" name="size" id="size-input"/>
 
-    <div class="size-picker">
-      <p>Select your Size</p>
+    <div class="size-picker" id="size-picker">
+      <p class="size-picker-label">Select your Size</p>
       <div class="size-options" id="inline-sizes">
         <button type="button" class="size-btn" data-size="S">S</button>
         <button type="button" class="size-btn" data-size="M">M</button>
         <button type="button" class="size-btn" data-size="L">L</button>
         <button type="button" class="size-btn" data-size="XL">XL</button>
       </div>
+      <div id="size-error" class="size-error-msg" role="alert" hidden>
+        <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+        <span>Please select your size</span>
+      </div>
     </div>
   {% endif %}
 
-  <button type="button" id="add-btn" class="btn">Add To Cart</button>
+  <div class="product-action-row">
+    <button type="button" id="add-btn" class="btn">Add To Cart</button>
+  </div>
 </form>
 
-{% if product.has_sizes %}
-  <div id="size-modal" class="modal" hidden>
-    <div class="modal-box">
-      <h3>Select your Size</h3>
-      <div class="size-options">
-        <button type="button" class="size-btn" data-size="S">S</button>
-        <button type="button" class="size-btn" data-size="M">M</button>
-        <button type="button" class="size-btn" data-size="L">L</button>
-        <button type="button" class="size-btn" data-size="XL">XL</button>
-      </div>
-      <button type="button" id="modal-close">Cancel</button>
-    </div>
-  </div>
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'toggle_wishlist' product.id %}" class="wishlist-toggle-form">
+  {% csrf_token %}
+  <button type="submit" class="wishlist-btn {% if in_wishlist %}active{% endif %}">
+    <i class="fa {% if in_wishlist %}fa-heart{% else %}fa-heart-o{% endif %}" aria-hidden="true"></i>
+    {% if in_wishlist %}Wishlisted{% else %}Add to Wishlist{% endif %}
+  </button>
+</form>
+{% else %}
+<a href="{% url 'account' %}" class="wishlist-btn">
+  <i class="fa fa-heart-o" aria-hidden="true"></i> Add to Wishlist
+</a>
 {% endif %}
 
-<script src="{% static 'js/size.js' %}?v=3" defer></script>
+{% if product.has_sizes %}
+<div id="size-toast" class="size-toast" role="alert" hidden>
+  <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+  <span>Please select your size</span>
+</div>
+{% endif %}
+
+<script src="{% static 'JS/size.js' %}?v=4" defer></script>
       
       <!--add to cart button-->
       <h3>Product Details <i class="fa fa-indent" aria-hidden="true"></i></h3>

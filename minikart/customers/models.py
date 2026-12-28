@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from products.models import Product
 # customer models here
 
 class Customer(models.Model):
@@ -17,5 +18,23 @@ class Customer(models.Model):
     
     def __str__(self) -> str:
         return self.user.username
+
+
+class WishlistItem(models.Model):
+    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name='wishlist_items')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='wishlisted_by')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['customer', 'product'],
+                name='unique_customer_wishlist_product',
+            )
+        ]
+        ordering = ['-created_at']
+
+    def __str__(self) -> str:
+        return f"{self.customer.user.username} - {self.product.title}"
     
     

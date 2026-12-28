@@ -1,0 +1,212 @@
+{% extends 'menu_footer.html' %}
+
+{% block content %}
+<div class="fk-profile-bg">
+  <div class="small-container">
+    {% if messages %}
+    <ul class="alert">
+      {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="fk-profile-layout">
+      <!-- Left Sidebar -->
+      <aside class="fk-sidebar">
+        <div class="fk-greeting-card">
+          <div class="fk-avatar">
+            <i class="fa fa-user" aria-hidden="true"></i>
+          </div>
+          <div class="fk-greeting-text">
+            <span>Hello,</span>
+            <strong>{{ customer.name|default:user.username }}</strong>
+          </div>
+        </div>
+
+        <div class="fk-sidebar-menu">
+          <a href="{% url 'oders' %}" class="fk-nav-top-link">
+            <span class="fk-nav-icon"><i class="fa fa-archive" aria-hidden="true"></i></span>
+            <span class="fk-nav-title">MY ORDERS</span>
+            <i class="fa fa-angle-right fk-nav-arrow" aria-hidden="true"></i>
+          </a>
+
+          <div class="fk-nav-section">
+            <div class="fk-nav-section-header">
+              <span class="fk-nav-icon"><i class="fa fa-user" aria-hidden="true"></i></span>
+              <span class="fk-nav-title">ACCOUNT SETTINGS</span>
+            </div>
+            <a href="#personal-info" class="fk-sub-link active" data-target="personal">Profile Information</a>
+            <a href="#address-section" class="fk-sub-link" data-target="address">Manage Addresses</a>
+          </div>
+
+          <div class="fk-nav-section">
+            <div class="fk-nav-section-header">
+              <span class="fk-nav-icon"><i class="fa fa-folder-open" aria-hidden="true"></i></span>
+              <span class="fk-nav-title">MY STUFF</span>
+            </div>
+            <a href="{% url 'wishlist' %}" class="fk-sub-link">My Wishlist</a>
+          </div>
+
+          <a href="{% url 'logout' %}" class="fk-nav-logout">
+            <span class="fk-nav-icon"><i class="fa fa-power-off" aria-hidden="true"></i></span>
+            <span class="fk-nav-title">Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Main Content -->
+      <main class="fk-main-card">
+        <form method="post" class="fk-profile-form" id="fk-profile-form">
+          {% csrf_token %}
+
+          <section class="fk-section" id="personal-info" data-section="personal">
+            <div class="fk-section-head">
+              <h3>Personal Information</h3>
+              <button type="button" class="fk-edit-btn">Edit</button>
+            </div>
+            <div class="fk-field-row fk-two-col">
+              <div class="fk-field-group">
+                <label for="id_name" class="fk-field-label">Full Name</label>
+                <input
+                  id="id_name"
+                  type="text"
+                  name="name"
+                  value="{{ customer.name|default:user.username }}"
+                  maxlength="200"
+                  placeholder="Enter your full name"
+                  required
+                  readonly
+                />
+              </div>
+              <div class="fk-field-group">
+                <label for="id_username" class="fk-field-label">Username</label>
+                <input
+                  id="id_username"
+                  type="text"
+                  value="@{{ user.username }}"
+                  disabled
+                />
+              </div>
+              <button type="submit" class="fk-save-btn" hidden>SAVE</button>
+            </div>
+          </section>
+
+          <section class="fk-section" id="email-section" data-section="email">
+            <div class="fk-section-head">
+              <h3>Email Address</h3>
+              <button type="button" class="fk-edit-btn">Edit</button>
+            </div>
+            <div class="fk-field-row">
+              <div class="fk-field-group">
+                <input
+                  id="id_email"
+                  type="email"
+                  name="email"
+                  value="{{ user.email }}"
+                  placeholder="Enter email address"
+                  readonly
+                />
+              </div>
+              <button type="submit" class="fk-save-btn" hidden>SAVE</button>
+            </div>
+          </section>
+
+          <section class="fk-section" id="phone-section" data-section="phone">
+            <div class="fk-section-head">
+              <h3>Mobile Number</h3>
+              <button type="button" class="fk-edit-btn">Edit</button>
+            </div>
+            <div class="fk-field-row">
+              <div class="fk-field-group">
+                <input
+                  id="id_phone"
+                  type="tel"
+                  name="phone"
+                  value="{{ customer.phone }}"
+                  maxlength="10"
+                  placeholder="Enter 10-digit mobile number"
+                  readonly
+                />
+              </div>
+              <button type="submit" class="fk-save-btn" hidden>SAVE</button>
+            </div>
+          </section>
+
+          <section class="fk-section fk-section-last" id="address-section" data-section="address">
+            <div class="fk-section-head">
+              <h3>Manage Addresses</h3>
+              <button type="button" class="fk-edit-btn">Edit</button>
+            </div>
+            <div class="fk-field-row fk-address-row">
+              <div class="fk-field-group fk-address-group">
+                <textarea
+                  id="id_address"
+                  name="address"
+                  rows="3"
+                  placeholder="Enter your delivery address"
+                  readonly
+                >{{ customer.address }}</textarea>
+              </div>
+              <button type="submit" class="fk-save-btn" hidden>SAVE</button>
+            </div>
+          </section>
+        </form>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('fk-profile-form');
+    if (!form) return;
+
+    const sections = form.querySelectorAll('.fk-section');
+
+    const setSectionEditing = (section, editing) => {
+      const editBtn = section.querySelector('.fk-edit-btn');
+      const saveBtn = section.querySelector('.fk-save-btn');
+      const fields = section.querySelectorAll('input:not([disabled]), textarea');
+
+      fields.forEach((field) => {
+        if (editing) {
+          field.dataset.originalValue = field.value;
+          field.removeAttribute('readonly');
+        } else {
+          if (field.dataset.originalValue !== undefined) {
+            field.value = field.dataset.originalValue;
+          }
+          field.setAttribute('readonly', 'readonly');
+        }
+      });
+
+      section.classList.toggle('is-editing', editing);
+      if (editBtn) editBtn.textContent = editing ? 'Cancel' : 'Edit';
+      if (saveBtn) saveBtn.hidden = !editing;
+      if (editing && fields[0]) fields[0].focus();
+    };
+
+    sections.forEach((section) => {
+      const editBtn = section.querySelector('.fk-edit-btn');
+      if (!editBtn) return;
+
+      editBtn.addEventListener('click', () => {
+        const isEditing = section.classList.contains('is-editing');
+        setSectionEditing(section, !isEditing);
+      });
+    });
+
+    document.querySelectorAll('.fk-sub-link[data-target]').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.fk-sub-link[data-target]').forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+        const targetSection = form.querySelector(`.fk-section[data-section="${link.dataset.target}"]`);
+        if (targetSection && !targetSection.classList.contains('is-editing')) {
+          setSectionEditing(targetSection, true);
+        }
+      });
+    });
+  });
+</script>
+{% endblock content %}

@@ -7,7 +7,10 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--we have added this view port tag and set initial scale to 1 so that our side shoudl be adjustable according to different devices especially for mobile devices-->
         <title>MiniKart | The 1 Ecommerce Website </title>
-        <link rel="stylesheet" href="{% static  'css/style.css' %}"> 
+        <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}?v=1">
+        <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}?v=1">
+        <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}?v=1">
+        <link rel="stylesheet" href="{% static 'CSS/style.css' %}?v=17"> 
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"><!--poppins font from google fonts website then select popping select some types and then embed-->
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"><!--link to connect to font awesome 4 to use different icons, just type font awesome 4 cdn and click on first link and copy the url and past it here with rel="stylesheet"-->
     </head>
@@ -21,7 +24,7 @@
             <!--making navigation bar consist of logo and menu links-->
             <div class="navbar">
                 <div class="logo">
-                    <img src="{% static 'images/minikart_logo.png' %}" alt="MiniKart logo" width=125px>
+                    <img src="{% static 'images/minikart_logo.png' %}" alt="MiniKart logo" width="125">
                 </div>
     
                 <!--menu-->
@@ -31,21 +34,34 @@
                         <li><a href="{% url 'list_product' %}">Products</a></li>
                        
 
-                        {% if not user.is_authenticated %}
-                        <li><a href="{% url 'account' %}">Account</a></li>
-                        <li><a href="">About</a></li>
-                        <li><a href="">Contact</a></li>
-
-                            {% else %}
-
-                            <li><a href="{% url 'oders' %}">Orders</a></li>
-                            <li><a href="{% url 'logout' %}">logout</a></li>
+                        {% if user.is_authenticated %}
+                        <li class="account-menu">
+                          <a href="#" class="account-toggle" aria-haspopup="true" aria-expanded="false">
+                            <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                            <span>{{ user.username }}</span>
+                            <i class="fa fa-angle-down account-chevron" aria-hidden="true"></i>
+                          </a>
+                          <ul class="account-dropdown">
+                            <li class="account-dropdown-header">Your Account</li>
+                            <li><a href="{% url 'profile' %}"><i class="fa fa-user-o" aria-hidden="true"></i> My Profile</a></li>
+                            <li><a href="{% url 'oders' %}"><i class="fa fa-archive" aria-hidden="true"></i> Orders</a></li>
+                            <li><a href="{% url 'wishlist' %}"><i class="fa fa-heart-o" aria-hidden="true"></i> Wishlist</a></li>
+                            <li><a href="{% url 'logout' %}"><i class="fa fa-sign-out" aria-hidden="true"></i> Logout</a></li>
+                          </ul>
+                        </li>
+                        {% else %}
+                        <li>
+                          <a href="{% url 'account' %}" class="login-link">
+                            <i class="fa fa-user-circle-o" aria-hidden="true"></i>
+                            <span>Login</span>
+                          </a>
+                        </li>
                         {% endif %}
                     </ul>
                 </nav>
 
                 {% if user.is_authenticated %}
-                <a href="{% url 'cart' %}"><img src="{% static 'images/cart.png' %}" alt="cart" width=30px height=30px></a>
+                <a href="{% url 'cart' %}"><img src="{% static 'images/cart.png' %}" alt="cart" width="30" height="30"></a>
                 {% endif %}
 
                 <img src="{% static 'images/menu.png' %}" class="menu-icon" onclick="menutoggle()">
@@ -68,7 +84,7 @@
 
 
      
-    <!-------footer------->
+    <!-- footer -->
     <div class="footer">
         <div class="container"><!-- it will follow same styling as of header-->
             <div class="row">
@@ -119,7 +135,7 @@
         </div>
     </div>         
 
-    <!-----------------JS----------------------->
+    <!-- JS -->
     <script>
         //declare variable MenuItems which take ul having id "MenuItems"
         
@@ -130,7 +146,7 @@
         {
             if (MenuItems.style.maxHeight =="0px")//when user click on it and if it is closed or its height is 0px, then it will open or it should have heigt of 200px upon clicking
             {
-                MenuItems.style.maxHeight = "200px"
+                MenuItems.style.maxHeight = "420px"
             }
             else//if user not clicked or it has already opened, then it will upon clicking again closed
             {
@@ -138,7 +154,8 @@
             }
         
         }
-    </script>    
+    </script>
+    <script src="{% static 'JS/account_menu.js' %}?v=2" defer></script>    
     
     </body>
 

@@ -1,29 +1,80 @@
 {% load get_status %}
 
-<!--------------Cart Item Detail----------->
-<div class="small container cart-page">
+<!-- Order Item Detail -->
+<div class="small-container cart-page">
+  <h2 class="title">My Orders</h2>
+
   {% if orders %}
-  <table>
-    <tbody>  
+  <table class="orders-table">
+    <tbody>
       <tr>
-        <th>Order ID</th>
-        <th>Date</th>
+        <th>Product</th>
+        <th>Order Info</th>
         <th>Total Price</th>
         <th>Status</th>
       </tr>
 
-  {% for order in orders %}
+      {% for order in orders %}
+      {% with status_label=order.order_status %}
       <tr>
-        <td>{{ order.id }}</td>
-        <td>{{ order.created_at | date:"d M Y, H:i" }}</td>
-        <td>${{ order.total_amount | floatformat:2 }}</td>
-        <td>{% getstatus order.order_status %}</td>
+        <td>
+          <div class="order-items-stack">
+            {% for item in order.added_item.all %}
+            <div class="cart-info order-item-row">
+              {% if item.product %}
+                {% if item.product.image %}
+                <a href="{% url 'product_details' item.product.id %}">
+                  <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" />
+                </a>
+                {% endif %}
+                <div>
+                  <h5>
+                    <a href="{% url 'product_details' item.product.id %}" class="wishlist-product-title">
+                      {{ item.product.title }}
+                    </a>
+                  </h5>
+                  <small>
+                    Qty: {{ item.quantity }}{% if item.size %} &middot; Size: {{ item.get_size_display }}{% endif %}
+                  </small>
+                </div>
+              {% else %}
+                <div>
+                  <h5>Product unavailable</h5>
+                  <small>Qty: {{ item.quantity }}</small>
+                </div>
+              {% endif %}
+            </div>
+            {% empty %}
+            <div class="cart-info">
+              <div>
+                <h5>Order #{{ order.id }}</h5>
+                <small>No items recorded</small>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </td>
+        <td>
+          <div class="order-meta">
+            <strong>#{{ order.id }}</strong>
+            <small>{{ order.created_at|date:"d M Y, H:i" }}</small>
+          </div>
+        </td>
+        <td class="order-total-cell">${{ order.total_amount|floatformat:2 }}</td>
+        <td>
+          <span class="order-status-badge status-code-{{ status_label }}">
+            {% getstatus order.order_status %}
+          </span>
+        </td>
       </tr>
-  {% endfor %}
+      {% endwith %}
+      {% endfor %}
     </tbody>
   </table>
   {% else %}
+  <div class="empty-wishlist-box">
     <p class="empty-cart">No orders found.</p>
+    <a href="{% url 'list_product' %}" class="btn">Explore Products</a>
+  </div>
   {% endif %}
-
-
+</div>

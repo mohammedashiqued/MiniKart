@@ -1,65 +1,104 @@
 {% load static %}
 {% load multiply %}
-{% load get_total %}
 
+<!-- Cart Item Detail -->
+<div class="small-container cart-page">
+  <h2 class="title">My Cart</h2>
 
-<!--------------Cart Item Detail----------->
-<div class="small container cart-page">
-  {% if cart.added_item.exists %}
-  <table>
+  {% if cart_items %}
+  <table class="orders-table cart-table">
     <tbody>
       <tr>
         <th>Product</th>
         <th>Quantity</th>
         <th>Subtotal</th>
       </tr>
-      {% for cart_item in cart.added_item.all %}
+      {% for cart_item in cart_items %}
       <tr>
         <td>
-          <div class="cart-info">
-            {% if cart_item.product.image %}
-              <img src="{{ cart_item.product.image.url }}" alt="{{ cart_item.product.title }}" />
-            {% endif %}
-          <div>
-              <h5>{{ cart_item.product.title }}</h5>
-              <span>Price: ${{ cart_item.product.price }}</span>
-              <br />
-              {% if cart_item.size %}
-              <small>Size: {{ cart_item.get_size_display }}</small>
+          <div class="cart-info order-item-row">
+            {% if cart_item.product %}
+              {% if cart_item.product.image %}
+                <a href="{% url 'product_details' cart_item.product.id %}">
+                  <img src="{{ cart_item.product.image.url }}" alt="{{ cart_item.product.title }}" />
+                </a>
               {% endif %}
-              <br />
-              <a href="{%url 'remove_item' cart_item.pk %}">Remove</a>
-            </div>
+              <div>
+                <h5>
+                  <a href="{% url 'product_details' cart_item.product.id %}" class="wishlist-product-title">
+                    {{ cart_item.product.title }}
+                  </a>
+                </h5>
+                <span>Price: ${{ cart_item.product.price|floatformat:2 }}</span>
+                {% if cart_item.size %}
+                <br />
+                <small>Size: {{ cart_item.get_size_display }}</small>
+                {% endif %}
+                <br />
+                <a href="{% url 'remove_item' cart_item.pk %}" class="cart-remove-link">Remove</a>
+              </div>
+            {% else %}
+              <div>
+                <h5>Product unavailable</h5>
+                <a href="{% url 'remove_item' cart_item.pk %}" class="cart-remove-link">Remove</a>
+              </div>
+            {% endif %}
           </div>
         </td>
-        <td><input type="number" disabled value="{{ cart_item.quantity }}" /></td>
-        <td>${% multiply cart_item.product.price  cart_item.quantity %}</td>
+        <td>
+          <form method="post" action="{% url 'update_quantity' cart_item.pk %}" class="qty-stepper">
+            {% csrf_token %}
+            <button
+              type="submit"
+              name="action"
+              value="dec"
+              class="qty-btn"
+              aria-label="Decrease quantity"
+              {% if cart_item.quantity <= 1 %}disabled{% endif %}
+            >&minus;</button>
+            <span class="qty-value">{{ cart_item.quantity }}</span>
+            <button
+              type="submit"
+              name="action"
+              value="inc"
+              class="qty-btn"
+              aria-label="Increase quantity"
+            >+</button>
+          </form>
+        </td>
+        <td class="order-total-cell">
+          {% if cart_item.product %}
+            {% multiply cart_item.product.price cart_item.quantity as line_total %}
+            ${{ line_total|floatformat:2 }}
+          {% else %}
+            $0.00
+          {% endif %}
+        </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
 
-
   <div class="total-price">
-    <table>
-      <tbody>
-        <tr>
-          <td><b>Total Amount :-</b></td>
-          <td><b>${% gettotal cart %}</b></td>
-        </tr>
-        <tr>
-            <td colspan="2"></td>
-            <td>
-              <form method="post" action="{% url 'checkout' %}" enctype="multipart/form-data">
-                {% csrf_token %}        
-              <button type="Submit" class="btns">Confirm</button>
-            </form>
-            </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="cart-summary-card">
+      <div class="cart-summary-row">
+        <span>Total Amount</span>
+        <strong>${{ cart.cart_total|floatformat:2 }}</strong>
+      </div>
+      <form method="post" action="{% url 'checkout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btns cart-confirm-btn">Confirm Order</button>
+      </form>
+    </div>
   </div>
-    {% else %}
+  {% else %}
+  <div class="empty-cart-box">
+    <div class="empty-cart-icon">
+      <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+    </div>
     <h2 class="empty-cart">Your Cart is Empty.</h2>
+    <p class="empty-cart-sub">Looks like you haven't added anything to your cart yet.</p>
+    <a href="{% url 'list_product' %}" class="btn">Explore Products</a>
+  </div>
   {% endif %}
 </div>
