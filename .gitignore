@@ -3,9 +3,6 @@ __pycache__/
 *.py[codz]
 *$py.class
 
-#Ignore all django migrations
-**/migrations/*
-!**/migrations/__init__.py
 # C extensions
 *.so
 
@@ -64,6 +61,7 @@ cover/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+staticfiles/
 
 # Flask stuff:
 instance/
