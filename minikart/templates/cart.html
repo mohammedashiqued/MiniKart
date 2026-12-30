@@ -3,19 +3,70 @@
 {% block content %}
 <!--Products details-->
 
-<!--checkout buttons error messages-->
-        {% if messages %}
-        <ul class="alert">
-
-          {% for message in messages %}
-          <li class="{{ message.tags }}">{{ message }}</li>
-          {% endfor %}
-        </ul>
-
-        {% else %}
+{% if messages %}
+  {% for message in messages %}
+    {% if 'success' in message.tags %}
+      <div
+        class="order-confirm-overlay"
+        id="order-confirm-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-confirm-title"
+      >
+        <div class="order-confirm-modal">
+          <div class="order-confirm-badge" aria-hidden="true">
+            <svg class="order-confirm-check" viewBox="0 0 52 52">
+              <circle class="order-confirm-circle" cx="26" cy="26" r="24" fill="none" />
+              <path class="order-confirm-tick" fill="none" d="M15 27l7.5 7.5L38 19" />
+            </svg>
+          </div>
+          <h2 id="order-confirm-title" class="order-confirm-title">Order Confirmed!</h2>
+          <p class="order-confirm-message">{{ message }}</p>
+          <div class="order-confirm-actions">
+            <button type="button" id="order-confirm-ok" class="order-confirm-ok-btn">OK</button>
+            <a href="{% url 'oders' %}" class="order-confirm-orders-link">View Orders</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <ul class="alert">
+        <li class="{{ message.tags }}">{{ message }}</li>
+      </ul>
+    {% endif %}
+  {% endfor %}
+{% endif %}
 
 {% include 'cart_design.html' %}
 
-        {% endif %}
+<script>
+  (function () {
+    const overlay = document.getElementById('order-confirm-overlay');
+    if (!overlay) return;
+    const okBtn = document.getElementById('order-confirm-ok');
+
+    function closePopup() {
+      overlay.classList.add('is-closing');
+      setTimeout(function () {
+        overlay.remove();
+      }, 180);
+    }
+
+    if (okBtn) {
+      okBtn.focus();
+      okBtn.addEventListener('click', closePopup);
+    }
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closePopup();
+    });
+
+    document.addEventListener('keydown', function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        closePopup();
+        document.removeEventListener('keydown', onKeyDown);
+      }
+    });
+  })();
+</script>
 
 {% endblock content %}

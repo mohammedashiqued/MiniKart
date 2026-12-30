@@ -301,12 +301,13 @@ ul {
   nav > ul {
     /*for whole dropdown menu chart*/
     position: absolute;
-    top: 70px;
+    top: 76px;
     left: 0;
     background: #333;
     width: 100%;
+    z-index: 1000;
     overflow: hidden; /*before applying this, we were getting menu links open, so to clipped or close them and to work them only when clicked, we use overflow hidden*/
-    transition: max-Height 0.5s; /*this will make dropdown menu to open with little bit delay and make it stylish*/
+    transition: max-height 0.5s; /*this will make dropdown menu to open with little bit delay and make it stylish*/
   }
   nav > ul > li {
     /*for home contacts etc*/
@@ -323,6 +324,8 @@ ul {
     /*we again call menu icon in smaller screen, before smaller screen, we set display none, means initially it was not visible for any screen, but now it will be visible for smaller screens as we set display to block*/
     display: block;
     cursor: pointer;
+    position: relative;
+    z-index: 1001;
   }
 }
 /*All prodcuts page*/
@@ -1669,10 +1672,161 @@ a.card-wishlist-btn {
   margin: 8px 0 0;
 }
 
+/* Flipkart-style Order Confirmation Popup */
+.order-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: orderOverlayFadeIn 0.2s ease-out forwards;
+}
+
+.order-confirm-overlay.is-closing {
+  opacity: 0;
+  transition: opacity 0.18s ease-in;
+}
+
+.order-confirm-modal {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 34px 28px 28px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  animation: orderModalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.order-confirm-badge {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #eaf8ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-confirm-check {
+  width: 60px;
+  height: 60px;
+}
+
+.order-confirm-circle {
+  fill: #26a541;
+  stroke: #26a541;
+  stroke-width: 2;
+}
+
+.order-confirm-tick {
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: orderTickDraw 0.35s 0.15s ease-out forwards;
+}
+
+.order-confirm-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #212121;
+}
+
+.order-confirm-message {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #555;
+}
+
+.order-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-confirm-ok-btn {
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  background: #2874f0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(40, 116, 240, 0.25);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.order-confirm-ok-btn:hover {
+  background: #1b5fd1;
+}
+
+.order-confirm-ok-btn:active {
+  transform: scale(0.98);
+}
+
+.order-confirm-orders-link {
+  display: inline-block;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2874f0;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.order-confirm-orders-link:hover {
+  background: #f0f5ff;
+  color: #1b5fd1;
+}
+
+@keyframes orderOverlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes orderModalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes orderTickDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media only screen and (max-width: 480px) {
+  .order-confirm-modal {
+    padding: 28px 20px 22px;
+  }
+  .order-confirm-title {
+    font-size: 20px;
+  }
+}
+
 /* Apple-style Banner Carousel */
 .apple-banner-section {
   width: 100vw;
   position: relative;
+  z-index: 1;
   left: 50%;
   margin-left: -50vw;
   padding: 6px 0 24px;
