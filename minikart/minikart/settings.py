@@ -166,14 +166,40 @@ STATICFILES_DIRS = [
 ]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+USE_CLOUDINARY = bool(
+    os.environ.get('CLOUDINARY_URL')
+    or (
+        os.environ.get('CLOUDINARY_CLOUD_NAME')
+        and os.environ.get('CLOUDINARY_API_KEY')
+        and os.environ.get('CLOUDINARY_API_SECRET')
+    )
+)
+
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        'BACKEND': (
+            'cloudinary_storage.storage.MediaCloudinaryStorage'
+            if USE_CLOUDINARY
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
     },
 }
+
+if USE_CLOUDINARY:
+    INSTALLED_APPS += ['cloudinary_storage', 'cloudinary']
+    if (
+        os.environ.get('CLOUDINARY_CLOUD_NAME')
+        and os.environ.get('CLOUDINARY_API_KEY')
+        and os.environ.get('CLOUDINARY_API_SECRET')
+    ):
+        CLOUDINARY_STORAGE = {
+            'CLOUD_NAME': os.environ['CLOUDINARY_CLOUD_NAME'],
+            'API_KEY': os.environ['CLOUDINARY_API_KEY'],
+            'API_SECRET': os.environ['CLOUDINARY_API_SECRET'],
+        }
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')

@@ -157,6 +157,10 @@ Minikart/
 | `DJANGO_SUPERUSER_USERNAME` | Optional auto-created superuser in `build.sh` | — |
 | `DJANGO_SUPERUSER_PASSWORD` | Password for auto-created superuser | — |
 | `DJANGO_SUPERUSER_EMAIL` | Email for auto-created superuser | — |
+| `CLOUDINARY_URL` | Optional Cloudinary URI for persistent media storage | — |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name (alternative to `CLOUDINARY_URL`) | — |
+| `CLOUDINARY_API_KEY` | Cloudinary API key (alternative to `CLOUDINARY_URL`) | — |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret (alternative to `CLOUDINARY_URL`) | — |
 
 ---
 

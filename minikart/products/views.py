@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404
+from django.core.files.storage import FileSystemStorage, default_storage
 from django.core.paginator import Paginator
 from customers.models import WishlistItem
 from orders.models import OrderedItem
@@ -23,7 +24,14 @@ def _get_wishlist_ids(user):
 def index(request):
     featured_product=Product.objects.order_by('priority')[:4]
     latest_product=Product.objects.order_by('-id')[:8]
-    banners = SiteSettings.objects.exclude(banner='').order_by('-id')
+    banners_qs = SiteSettings.objects.exclude(banner='').order_by('-id')
+    if isinstance(default_storage, FileSystemStorage):
+        banners = [
+            item for item in banners_qs
+            if item.banner and item.banner.storage.exists(item.banner.name)
+        ]
+    else:
+        banners = list(banners_qs)
     context={
         'featured_product':featured_product,
         'latest_product':latest_product,
